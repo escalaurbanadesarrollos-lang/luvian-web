@@ -1,0 +1,3 @@
+# Redirección de conveniencia: /admin -> panel real
+/admin  /admin_luvian.html  302
+/admin/*  /admin_luvian.html  302

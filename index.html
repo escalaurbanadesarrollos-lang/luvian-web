@@ -10,7 +10,14 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" id="faviconLink" href="/assets/logos/logo-circular.png">
 <meta property="og:image" content="/assets/logos/logo-circular.png">
+<meta property="og:url" content="https://luvian.com.ar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LUVIAN — Desarrollos Inmobiliarios">
+<meta name="twitter:description" content="Tu próximo terreno en el Chaco. Financiación propia y excelente ubicación.">
+<meta name="twitter:image" content="/assets/logos/logo-circular.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/supabase-client.js"></script>
 <style>
 /* ═══════════════════════════════════════════
    TOKENS
@@ -965,64 +972,6 @@ footer {
 }
 .share-btn:hover { background:var(--oro); color:#fff; transform:translateY(-2px); }
 
-/* ═══════════════════════════════════════════
-   ADMIN PANEL
-═══════════════════════════════════════════ */
-#adminPanel {
-  display:none; position:fixed; inset:0; z-index:5000; background:#080e1f; color:#f0ede8;
-  font-family:'Jost',sans-serif; overflow-y:auto;
-}
-#adminPanel.open { display:block; }
-.admin-login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-.admin-login-box { width:100%; max-width:380px; background:#0d1530; border:1px solid rgba(212,175,55,0.25); border-radius:8px; padding:44px 36px; }
-.admin-login-box h2 { font-family:'Cinzel',serif; color:#D4AF37; font-size:1.8rem; margin-bottom:6px; text-align:center; }
-.admin-login-box p.sub { text-align:center; font-size:12px; color:rgba(240,237,232,0.5); margin-bottom:26px; }
-.admin-field { margin-bottom:16px; }
-.admin-field label { display:block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#D4AF37; margin-bottom:7px; }
-.admin-field input, .admin-field select, .admin-field textarea {
-  width:100%; padding:11px 14px; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.25);
-  border-radius:4px; color:#f0ede8; font-family:'Jost',sans-serif; font-size:14px;
-}
-.admin-btn { width:100%; padding:12px; background:linear-gradient(135deg,#D4AF37,#e6c97a); border:none; border-radius:4px; color:#080e1f; font-weight:700; letter-spacing:1px; cursor:pointer; margin-top:6px; }
-.admin-btn:hover { opacity:0.9; }
-.admin-error { color:#e57373; font-size:12.5px; margin-top:10px; text-align:center; }
-.admin-shell { display:flex; min-height:100vh; }
-.admin-sidebar { width:230px; background:#0a1226; border-right:1px solid rgba(212,175,55,0.15); padding:26px 0; flex-shrink:0; }
-.admin-sidebar-logo { padding:0 24px 22px; font-family:'Cinzel',serif; font-size:1.4rem; color:#D4AF37; letter-spacing:2px; border-bottom:1px solid rgba(212,175,55,0.15); margin-bottom:14px; }
-.admin-nav-item { padding:12px 24px; font-size:13px; letter-spacing:0.5px; color:rgba(240,237,232,0.65); cursor:pointer; border-left:3px solid transparent; }
-.admin-nav-item:hover { background:rgba(255,255,255,0.04); color:#f0ede8; }
-.admin-nav-item.active { border-left-color:#D4AF37; color:#D4AF37; background:rgba(212,175,55,0.07); }
-.admin-main { flex:1; padding:36px 44px; max-width:1100px; }
-.admin-main h1 { font-family:'Cinzel',serif; font-size:2rem; margin-bottom:6px; }
-.admin-main p.admin-sub { color:rgba(240,237,232,0.5); font-size:13px; margin-bottom:30px; }
-.admin-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; margin-bottom:36px; }
-.admin-card { background:#0d1530; border:1px solid rgba(212,175,55,0.18); border-radius:6px; padding:22px; }
-.admin-card .num { font-family:'Cinzel',serif; font-size:2.2rem; color:#D4AF37; font-weight:700; }
-.admin-card .lbl { font-size:11.5px; color:rgba(240,237,232,0.55); letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
-.admin-table { width:100%; border-collapse:collapse; font-size:13px; }
-.admin-table th { text-align:left; padding:10px 12px; color:#D4AF37; font-size:11px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid rgba(212,175,55,0.2); }
-.admin-table td { padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.05); }
-.admin-table .del-btn { background:none; border:1px solid rgba(229,115,115,0.4); color:#e57373; border-radius:4px; padding:5px 10px; font-size:11px; cursor:pointer; }
-.admin-table .del-btn:hover { background:rgba(229,115,115,0.15); }
-.admin-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; }
-.admin-section-box { background:#0d1530; border:1px solid rgba(212,175,55,0.15); border-radius:6px; padding:26px 28px; margin-bottom:24px; }
-.admin-section-box h3 { font-family:'Cinzel',serif; color:#D4AF37; font-size:1.25rem; margin-bottom:18px; }
-.admin-logout { position:absolute; top:26px; right:44px; font-size:12px; color:rgba(240,237,232,0.5); cursor:pointer; letter-spacing:1px; }
-.admin-logout:hover { color:#D4AF37; }
-.admin-drive-status { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
-.drive-dot { width:10px; height:10px; border-radius:50%; background:#e57373; }
-.drive-dot.connected { background:#66bb6a; }
-.admin-note { font-size:12px; color:rgba(240,237,232,0.45); line-height:1.7; margin-top:10px; }
-@media (max-width:900px) {
-  .admin-shell { flex-direction:column; }
-  .admin-sidebar { width:100%; display:flex; overflow-x:auto; padding:14px 0; }
-  .admin-sidebar-logo { display:none; }
-  .admin-nav-item { border-left:none; border-bottom:3px solid transparent; white-space:nowrap; }
-  .admin-nav-item.active { border-left-color:transparent; border-bottom-color:#D4AF37; }
-  .admin-main { padding:26px 20px 60px; }
-  .admin-form-grid { grid-template-columns:1fr; }
-  .admin-logout { position:static; margin:0 20px 10px; text-align:right; }
-}
 </style>
 </head>
 <body>
@@ -1385,40 +1334,11 @@ footer {
     <h2 class="section-title">Lo que dicen <strong>nuestros clientes</strong></h2>
     <div class="section-line"></div>
   </div>
-  <div class="testi-grid">
-    <div class="testi-card reveal">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">Compramos nuestro primer lote con Luvian y la experiencia fue impecable. El proceso de escrituración fue rápido, transparente y sin sorpresas. Muy recomendable.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">M</div>
-        <div>
-          <div class="testi-name">Martín Rodríguez</div>
-          <div class="testi-year">Resistencia · 2024</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card reveal reveal-delay-1">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">La financiación en cuotas fue clave para nosotros. Pudimos acceder a un lote en barrio cerrado que parecía inalcanzable. El asesor nos acompañó en todo momento.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">A</div>
-        <div>
-          <div class="testi-name">Ana Pereyra</div>
-          <div class="testi-year">Barranqueras · 2024</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card reveal reveal-delay-2">
-      <div class="testi-stars">★★★★☆</div>
-      <p class="testi-text">Invertí en una nave industrial del Parque Industrial y superó mis expectativas. Luvian conoce el mercado industrial chaqueño como nadie. Ya estamos pensando en la segunda inversión.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">R</div>
-        <div>
-          <div class="testi-name">Roberto Sánchez</div>
-          <div class="testi-year">MetalChaco · 2023</div>
-        </div>
-      </div>
-    </div>
+  <div class="testi-grid" id="testimoniosGrid">
+    <!-- se completa desde la tabla `testimonios` de Supabase, ver renderTestimonios().
+         Los 3 testimonios que había acá (Martín Rodríguez, Ana Pereyra, Roberto Sánchez)
+         eran textos de ejemplo con nombres inventados y se sacaron: cargalos reales
+         desde el panel de administración. -->
   </div>
 </section>
 
@@ -1442,49 +1362,11 @@ footer {
         <div class="countdown-block"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-lbl">seg</div></div>
       </div>
     </div>
-    <div class="oferta-cards">
-      <div class="oferta-mini" onclick="openPropModal(props[0])">
-        <div class="oferta-mini-desc">Lote — Resistencia Norte</div>
-        <div class="oferta-mini-price" data-usd="18500">USD 18.500</div>
-        <div class="oferta-mini-old" data-usd="22000">USD 22.000</div>
-        <div class="oferta-mini-badge">−16% off</div>
-      </div>
-      <div class="oferta-mini" onclick="openPropModal(props[2])">
-        <div class="oferta-mini-desc">Casa — Barranqueras</div>
-        <div class="oferta-mini-price" data-usd="65000">USD 65.000</div>
-        <div class="oferta-mini-old" data-usd="75000">USD 75.000</div>
-        <div class="oferta-mini-badge">−13% off</div>
-      </div>
-    </div>
+    <div class="oferta-cards" id="ofertaMiniCards"><!-- se completa desde Supabase (props con oferta=true) --></div>
   </div>
 
-  <div class="oportunidad-grid reveal" style="margin-top:48px">
-    <div class="oportunidad-card">
-      <div class="oport-flag">Oportunidad</div>
-      <div class="oport-title">Camping Empleados de Comercio</div>
-      <div class="oport-medidas">📐 Terreno 15 x 30 m</div>
-      <div class="oport-price-row">
-        <span class="oport-price-old">Precio lista: $22.000.000</span>
-      </div>
-      <div class="oport-price-row">
-        <span class="oport-price-new">$15.000.000</span>
-      </div>
-      <div class="oport-fin">💳 Financiación con 60% de entrega</div>
-      <button class="oport-cta" onclick="shareOportunidad('Camping Empleados de Comercio, terreno 15x30m, precio oportunidad $15.000.000')">Consultar ahora →</button>
-    </div>
-    <div class="oportunidad-card">
-      <div class="oport-flag">Oportunidad</div>
-      <div class="oport-title">Lote Insuga</div>
-      <div class="oport-medidas">📐 618 m² totales</div>
-      <div class="oport-price-row">
-        <span class="oport-price-old">Precio lista: USD 40.000</span>
-      </div>
-      <div class="oport-price-row">
-        <span class="oport-price-new">USD 22.000</span>
-      </div>
-      <div class="oport-fin">💳 Financiación con 60% de entrega</div>
-      <button class="oport-cta" onclick="shareOportunidad('Lote Insuga, 618 m², precio oportunidad USD 22.000')">Consultar ahora →</button>
-    </div>
+  <div class="oportunidad-grid reveal" style="margin-top:48px" id="oportunidadesGrid">
+    <!-- se completa desde la tabla `oportunidades` de Supabase, ver renderOportunidades() -->
   </div>
 </section>
 
@@ -1538,16 +1420,16 @@ footer {
     <div class="contacto-form">
       <div class="form-title">Envianos tu consulta</div>
       <div class="form-row">
-        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
-        <div class="form-group"><label>Teléfono</label><input type="text" placeholder="+54 362..."></div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="ctNombre" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Teléfono</label><input type="text" id="ctTelefono" placeholder="+54 362..."></div>
       </div>
-      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="ctEmail" placeholder="tu@email.com"></div>
       <div class="form-group">
         <label>Interesado en</label>
-        <select><option>Lotes</option><option>Viviendas</option><option>Naves Industriales</option><option>Inversión general</option></select>
+        <select id="ctInteres"><option>Lotes</option><option>Viviendas</option><option>Naves Industriales</option><option>Inversión general</option></select>
       </div>
-      <div class="form-group"><label>Mensaje</label><textarea rows="4" placeholder="Contanos qué estás buscando..."></textarea></div>
-      <button class="btn-submit" onclick="submitForm()">Enviar Consulta →</button>
+      <div class="form-group"><label>Mensaje</label><textarea rows="4" id="ctMensaje" placeholder="Contanos qué estás buscando..."></textarea></div>
+      <button class="btn-submit" id="ctSubmitBtn" onclick="submitForm()">Enviar Consulta →</button>
     </div>
   </div>
 </section>
@@ -1647,7 +1529,6 @@ footer {
 </div>
 
 <!-- ADMIN PANEL (/admin) -->
-<div id="adminPanel"></div>
 
 <script>
 // ══════════════════════════════════════════════
@@ -1734,117 +1615,115 @@ if(currentCurrency === 'ARS') {
 // ══════════════════════════════════════════════
 // DATA
 // ══════════════════════════════════════════════
-const props = [
-  { id:1, tipo:'lote', badge:'badge-lote', label:'LOTE', estadoLabel:'PREVENTA',
-    title:'Makallé Housing — Lotes en Preventa', oferta:false,
-    priceARS:8550000, priceARSNote:'Anticipo $1.445.000 · financiación en 12, 24 o 36 cuotas ajustadas por IPC',
-    zona:'Makallé, Chaco', sup:'Lotes desde 200 m²',
-    desc:'Primera etapa de preventa de lotes residenciales de 200 m² en Makallé. El proyecto —impulsado por Escala Urbana— contempla la construcción de viviendas modernas mediante sistema Wood Frame, con obras listas en aproximadamente 90 días, alta eficiencia energética y posibilidad de ampliaciones futuras. Excelente conectividad por autovía y fuerte potencial de valorización.',
-    features:['🏗️ Sistema Wood Frame','💧 Agua en desarrollo','⚡ Electricidad en desarrollo'],
-    imgs:['/assets/imagenes/loteos/makalle-housing/portada.webp','/assets/imagenes/loteos/makalle-housing/aerea-01.webp','/assets/imagenes/loteos/makalle-housing/aerea-02.webp','/assets/imagenes/loteos/makalle-housing/render-01.webp','/assets/imagenes/loteos/makalle-housing/render-02-perspectiva.webp','/assets/imagenes/loteos/makalle-housing/tipologia-01.webp','/assets/imagenes/loteos/makalle-housing/tipologia-02.webp','/assets/imagenes/loteos/makalle-housing/tipologia-03.webp'],
-    lat:-27.207427461485917, lng:-59.2812031450229,
-    videos:[{label:'Video del loteo', url:'/assets/videos/loteos/makalle-housing/video-01.mp4'},{label:'Video 2', url:'/assets/videos/loteos/makalle-housing/video-02.mp4'}],
-    tour360:'https://kuula.co/share/collection/7T55X?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1',
-    ficha:null,
-    reviews:[]
-  },
-  { id:2, tipo:'lote', badge:'badge-lote', label:'LOTE',
-    title:'Lotes Industriales Ruta 16 — Puerto Tirol', oferta:false,
-    priceARS:40427100, priceARSNote:'5 lotes disponibles, de $40.427.100 a $58.394.700 (aprox. USD 27.000 a USD 39.000, dólar MEP)',
-    zona:'Puerto Tirol, Chaco — Colectora Ruta Nacional N°16, Km 24', sup:'De 979 m² a 1.153 m²',
-    desc:'Desarrollo de cinco lotes industriales sobre la colectora de la Ruta Nacional N°16, Km 24, en Puerto Tirol. Su cercanía al Parque Industrial de Tirol y a empresas como Santiano, Nexo y el depósito de Mercado Libre lo convierte en una excelente opción para galpones, depósitos, logística y pequeñas industrias, con posibilidad de adquirir superficies mayores por hectárea.',
-    features:['🚛 Acceso para tránsito pesado','⚡ Energía eléctrica','🛣️ Frente a Ruta Nacional N°16'],
-    imgs:['/assets/imagenes/loteos/industrial-tirol/masterplan.webp','/assets/imagenes/loteos/industrial-tirol/foto-01.webp','/assets/imagenes/loteos/industrial-tirol/foto-02.webp','/assets/imagenes/loteos/industrial-tirol/foto-03.webp'],
-    lat:-27.37442201903443, lng:-59.04874645530934,
-    videos:[{label:'Video del predio', url:'/assets/videos/loteos/industrial-tirol/video-01.mp4'}],
-    tour360:null,
-    ficha:null,
-    reviews:[]
-  },
-  { id:3, tipo:'lote', badge:'badge-lote', label:'LOTE', estadoLabel:'PREVENTA',
-    title:'Barrio Privado Manantiales — Colonia Benítez', oferta:false,
-    priceARS:15000000, priceARSNote:'Precio futuro $23.000.000 · Ahorrás $8.000.000 en preventa · anticipo $6.000.000 · hasta 36 cuotas en pesos',
-    zona:'Frente a Colonia Benítez, Chaco', sup:'8 lotes exclusivos de 600 m²',
-    desc:'Barrio privado ubicado frente a Colonia Benítez, pensado para quienes buscan naturaleza, tranquilidad y proyección de valor. Cuenta con solo 8 lotes exclusivos de 600 m² en etapa de preventa, con calles internas, espacios verdes y portal de acceso en desarrollo, a minutos del Área Metropolitana de Resistencia.',
-    features:['🌳 Entorno natural','🔐 Barrio privado','📐 Solo 8 lotes exclusivos'],
-    imgs:['/assets/imagenes/loteos/manantiales/flyer-01.webp','/assets/imagenes/loteos/manantiales/foto-01.webp','/assets/imagenes/loteos/manantiales/foto-02.webp','/assets/imagenes/loteos/manantiales/foto-03.webp','/assets/imagenes/loteos/manantiales/flyer-02.webp'],
-    lat:-27.31276705216062, lng:-58.99982597699013,
-    videos:[{label:'Video 1', url:'/assets/videos/loteos/manantiales/video-01.mp4'},{label:'Video 2', url:'/assets/videos/loteos/manantiales/video-02.mp4'}],
-    tour360:null,
-    ficha:null,
-    reviews:[]
-  },
-  { id:4, tipo:'lote', badge:'badge-lote', label:'LOTE',
-    title:'Florentina 2', oferta:false,
-    priceARS:null, priceARSNote:'Consultá precios, medidas y financiación disponible',
-    zona:'Chaco — ubicación a confirmar con nuestro equipo', sup:'Consultar disponibilidad de m²',
-    desc:'Nuevo loteo Florentina 2, con relevamiento aéreo y plano de subdivisión ya disponibles. Nuestro equipo comercial puede brindarte disponibilidad actualizada, medidas exactas de cada lote, precios y planes de financiación.',
-    features:['📸 Relevamiento aéreo disponible','🗺️ Plano de subdivisión disponible'],
-    imgs:['/assets/imagenes/loteos/florentina-2/aerea-01.webp','/assets/imagenes/loteos/florentina-2/plano-01.webp','/assets/imagenes/loteos/florentina-2/plano-02.webp'],
-    videos:[],
-    tour360:null,
-    ficha:null,
-    reviews:[]
-  },
-  { id:5, tipo:'vivienda', badge:'badge-vivienda', label:'VIVIENDA',
-    title:'Casa Moderna — Barranqueras', oferta:true,
-    priceUSD:65000, zona:'Barranqueras', sup:'120 m² cubiertos',
-    desc:'Casa moderna de 3 ambientes con jardín. Cocina integrada, baño completo con vanitory, piso porcelanato. Barrio tranquilo, a 5 min del centro. Lista para entrar.',
-    features:['🛏 3 amb.','🚿 2 baños','🚗 Garage'],
-    imgs:['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=700&q=80','https://images.unsplash.com/photo-1560184897-ae75f418493e?w=400&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80'],
-    lat:-27.47, lng:-58.94,
-    reviews:[{stars:5,text:'Hermosa propiedad. La familia Luvian siempre disponible para ayudar.',autor:'Ana P., 2023'},{stars:5,text:'Calidad de construcción impecable. Muy satisfecha con la compra.',autor:'Lorena F., 2024'}]
-  },
-  { id:6, tipo:'vivienda', badge:'badge-vivienda', label:'VIVIENDA',
-    title:'Duplex Premium — Fontana', oferta:false,
-    priceUSD:85000, zona:'Fontana', sup:'180 m² cubiertos',
-    desc:'Duplex de categoría con piscina privada. Planta baja social completa, planta alta con 3 dormitorios en suite. Terminaciones premium y jardín diseñado.',
-    features:['🛏 4 amb.','🏊 Piscina','🔐 Seguridad'],
-    imgs:['https://images.unsplash.com/photo-1613977257363-707ba9348227?w=700&q=80','https://images.unsplash.com/photo-1560185008-a33f5c7b1844?w=400&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80'],
-    lat:-27.43, lng:-58.97,
-    reviews:[{stars:5,text:'Súper conforme. La piscina es espectacular y el duplex está muy bien terminado.',autor:'Roberto S., 2024'}]
-  },
-  { id:7, tipo:'nave', badge:'badge-nave', label:'NAVE INDUSTRIAL',
-    title:'Nave Logística — Parque Industrial', oferta:false,
-    priceUSD:185000, zona:'Parque Industrial Resistencia', sup:'1.200 m² cubiertos',
-    desc:'Nave industrial de planta libre con altura libre de 9 metros. Portón para camiones, oficinas integradas, 3 fases eléctricas y conexión a gas natural.',
-    features:['📦 1.200 m²','🔌 3 fases','🚛 Acceso camiones'],
-    imgs:['https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=700&q=80','https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=400&q=80','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&q=80'],
-    lat:-27.40, lng:-59.00,
-    reviews:[{stars:4,text:'Infraestructura de primer nivel. Muy buena inversión para la industria chaqueña.',autor:'Empresa MetalChaco, 2023'}]
-  },
-];
+// ══════════════════════════════════════════════
+// DATOS: ahora vienen 100% de Supabase (properties,
+// oportunidades, lanzamientos). Nada queda hardcodeado
+// ni en localStorage. Ver js/supabase-client.js.
+// ══════════════════════════════════════════════
+let props = [];
+let lanzamientos = [];
+let oportunidadesData = [];
 
-const lanzamientos = [
-  { hero:true, status:'nuevo', statusClass:'status-nuevo', tag:'Lanzamiento estrella',
-    title:'Las Palmeras II — Barrio Privado con 60 nuevos lotes',
-    desc:'La segunda etapa del barrio más exitoso del año. Lotes desde 300m² con escritura inmediata, amenities completos y acceso controlado 24/7.',
-    img:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80',
-    priceUSD:22000, unidades:60, vendidas:18, entrega:'Jun 2025',
-    meta:['📐 Desde 300 m²','🔐 Barrio privado','💳 Financiación 48 cuotas']
-  },
-  { hero:false, status:'preventa', statusClass:'status-preventa', tag:'Pre-venta exclusiva',
-    title:'Torre Alberdi — 24 departamentos premium en el centro',
-    desc:'Departamentos de 2 y 3 ambientes en el corazón de Resistencia. Cochera incluida, amenities de primer nivel.',
-    img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80',
-    priceUSD:72000, unidades:24, vendidas:9, entrega:'Dic 2025',
-    meta:['🏙️ Vista al parque','🚗 Cochera','🏊 Amenities']
-  },
-  { hero:false, status:'pronto', statusClass:'status-pronto', tag:'Próximamente',
-    title:'Industrial Norte — Parque logístico de 12 naves',
-    desc:'Nuevo parque logístico con lotes industriales desde 800m². Infraestructura trifásica, acceso camiones, seguridad.',
-    img:'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&q=80',
-    priceUSD:95000, unidades:12, vendidas:4, entrega:'Mar 2026',
-    meta:['🚛 Acceso articulados','🔌 Trifásico','📦 Desde 800 m²']
-  },
-  { hero:false, status:'entrega', statusClass:'status-entrega', tag:'Entrega inmediata',
-    title:'Fontana Sur — 30 últimos lotes disponibles',
-    desc:'Solo quedan 4 lotes disponibles de este exitoso loteo en zona residencial de Fontana. Escritura inmediata.',
-    img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',
-    priceUSD:19500, unidades:4, vendidas:26, entrega:'Inmediata',
-    meta:['🌳 Zona arbolada','📋 Escritura lista','4 unidades restantes']
-  },
-];
+// Adapta una fila de la tabla `properties` al shape que
+// espera el resto del código de esta página (props[i].tipo,
+// .imgs, .priceUSD/priceARS, etc.) para no tener que tocar
+// renderProps/openPropModal/shareProp.
+function mapPropertyRow(row) {
+  const imgs = (row.imagenes || [])
+    .slice()
+    .sort((a, b) => (a.orden || 0) - (b.orden || 0))
+    .map(im => im.url);
+  return {
+    id: row.id,
+    slug: row.slug,
+    tipo: row.categoria,
+    badge: 'badge-' + row.categoria,
+    label: row.categoria === 'lote' ? 'LOTE' : row.categoria === 'vivienda' ? 'VIVIENDA' : 'NAVE INDUSTRIAL',
+    estadoLabel: row.estado && row.estado !== 'disponible' ? row.estado.toUpperCase() : undefined,
+    title: row.titulo,
+    oferta: !!row.oferta,
+    priceUSD: row.moneda === 'USD' ? row.precio : null,
+    priceARS: row.moneda === 'ARS' ? row.precio : null,
+    priceARSNote: row.precio_nota,
+    zona: row.ubicacion,
+    sup: row.superficie,
+    desc: row.descripcion_completa || row.descripcion_corta,
+    features: row.features || [],
+    imgs: imgs.length ? imgs : ['/assets/logos/logo-circular.png'],
+    lat: row.lat, lng: row.lng,
+    videos: row.video_youtube ? [{ label: 'Video', url: row.video_youtube }] : [],
+    tour360: row.tour360 || null,
+    ficha: null,
+    reviews: [],
+  };
+}
+
+async function loadPublicData() {
+  await window.Luvian.init();
+  try {
+    const [propertyRows, oportunidadesRows, lanzamientosRows, eventosRows, testimoniosRows] = await Promise.all([
+      window.Luvian.Properties.list({ onlyPublished: true, order: 'orden' }),
+      window.Luvian.Oportunidades.list({ onlyPublished: true, order: 'orden' }),
+      window.Luvian.Lanzamientos.list({ onlyPublished: true, order: 'orden' }),
+      window.Luvian.Eventos.list({ onlyPublished: true, order: 'created_at' }),
+      window.Luvian.Testimonios.list({ onlyPublished: true, order: 'created_at' }),
+    ]);
+    props = propertyRows.map(mapPropertyRow);
+    oportunidadesData = oportunidadesRows;
+    lanzamientos = lanzamientosRows.map(r => ({
+      hero: r.hero, status: r.status, statusClass: 'status-' + r.status, tag: r.status,
+      title: r.titulo, desc: r.descripcion, img: r.imagen_url,
+      priceUSD: r.precio, unidades: r.unidades, vendidas: r.vendidas, entrega: r.entrega,
+      meta: r.meta || [],
+    }));
+    eventosCache = eventosRows;
+    testimoniosCache = testimoniosRows;
+  } catch (e) {
+    console.error('[LUVIAN] Error cargando datos de Supabase:', e);
+    props = []; oportunidadesData = []; lanzamientos = []; eventosCache = []; testimoniosCache = [];
+  }
+  renderProps('todos');
+  renderOportunidades();
+  renderOfertaMini();
+  renderLanzamientos();
+  renderEventos();
+  renderTestimonios();
+  window.__luvianDataLoaded = true;
+  renderProps(currentFilter);
+  openPropFromHash();
+}
+
+function renderOfertaMini() {
+  const box = document.getElementById('ofertaMiniCards');
+  if (!box) return;
+  const destacadas = props.filter(p => p.oferta).slice(0, 2);
+  const list = destacadas.length ? destacadas : props.slice(0, 2);
+  box.innerHTML = list.map(p => {
+    const priceTxt = p.priceUSD ? `USD ${p.priceUSD.toLocaleString('en-US')}`
+      : p.priceARS ? `$${p.priceARS.toLocaleString('es-AR')}` : 'Consultar';
+    return `
+      <div class="oferta-mini" onclick='openPropModal(props.find(x=>x.id===${JSON.stringify(p.id)}))'>
+        <div class="oferta-mini-desc">${p.label} — ${p.zona || ''}</div>
+        <div class="oferta-mini-price">${priceTxt}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderOportunidades() {
+  const grid = document.getElementById('oportunidadesGrid');
+  if (!grid) return;
+  if (!oportunidadesData.length) { grid.innerHTML = ''; return; }
+  grid.innerHTML = oportunidadesData.map(o => `
+    <div class="oportunidad-card">
+      <div class="oport-flag">Oportunidad</div>
+      <div class="oport-title">${o.titulo}</div>
+      <div class="oport-medidas">${o.medidas || ''}</div>
+      <div class="oport-price-row"><span class="oport-price-old">${o.precio_lista || ''}</span></div>
+      <div class="oport-price-row"><span class="oport-price-new">${o.precio_oportunidad || ''}</span></div>
+      <div class="oport-fin">${o.financiacion || ''}</div>
+      <button class="oport-cta" onclick="shareOportunidad('${(o.titulo + ', ' + (o.precio_oportunidad || '')).replace(/'/g, "\\'")}')">Consultar ahora →</button>
+    </div>`).join('');
+}
 
 const subcats = [];
 let currentFilter = 'todos';
@@ -1857,9 +1736,16 @@ const favs = new Set(JSON.parse(localStorage.getItem('luv_favs') || '[]'));
 function renderProps(tipo) {
   currentFilter = tipo;
   const grid = document.getElementById('propGrid');
+  if (!grid) return;
+  if (!props.length) {
+    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;opacity:.7;padding:40px 0">
+      ${window.__luvianDataLoaded ? 'No hay propiedades publicadas todavía.' : 'Cargando propiedades…'}
+    </p>`;
+    return;
+  }
   const filtered = tipo === 'todos' ? props : props.filter(p => p.tipo === tipo);
   grid.innerHTML = filtered.map(p => `
-    <div class="prop-card" onclick="openPropModal(props[${p.id-1}])">
+    <div class="prop-card" onclick="openPropModal(getPropById('${p.id}'))">
       <div class="prop-img-wrap">
         <img class="prop-img" src="${p.imgs[0]}" alt="${p.title}" loading="lazy">
         <div class="prop-img-overlay"></div>
@@ -1877,9 +1763,9 @@ function renderProps(tipo) {
         </div>
       </div>
       <div class="prop-footer">
-        <button class="btn-ver" onclick="event.stopPropagation();openPropModal(props[${p.id-1}])">Ver Proyecto</button>
-        <button class="btn-fav ${favs.has(p.id)?'active':''}" title="Favorito" onclick="event.stopPropagation();toggleFav(this,${p.id})">${favs.has(p.id)?'♥':'♡'}</button>
-        <button class="btn-fav" title="Compartir" onclick="event.stopPropagation();shareProp(props[${p.id-1}],'whatsapp')">↗</button>
+        <button class="btn-ver" onclick="event.stopPropagation();openPropModal(getPropById('${p.id}'))">Ver Proyecto</button>
+        <button class="btn-fav ${favs.has(p.id)?'active':''}" title="Favorito" onclick="event.stopPropagation();toggleFav(this,'${p.id}')">${favs.has(p.id)?'♥':'♡'}</button>
+        <button class="btn-fav" title="Compartir" onclick="event.stopPropagation();shareProp(getPropById('${p.id}'),'native')">↗</button>
       </div>
       ${renderMediaRow(p)}
     </div>
@@ -1964,9 +1850,9 @@ function openPropModal(p) {
         <a href="${getWaLink('Hola Luvian, me interesa ' + p.title)}" target="_blank" class="btn-whatsapp">💬 Consultar por WhatsApp</a>
         ${mediaBtns}
         <div class="share-row">
-          <div class="share-btn" title="Compartir por WhatsApp" onclick="shareProp(props[${p.id-1}],'whatsapp')">💬</div>
-          <div class="share-btn" title="Compartir en Facebook" onclick="shareProp(props[${p.id-1}],'facebook')">📘</div>
-          <div class="share-btn" title="Copiar enlace" onclick="shareProp(props[${p.id-1}],'copy')">🔗</div>
+          <div class="share-btn" title="Compartir por WhatsApp" onclick="shareProp(getPropById('${p.id}'),'whatsapp')">💬</div>
+          <div class="share-btn" title="Compartir en Facebook" onclick="shareProp(getPropById('${p.id}'),'facebook')">📘</div>
+          <div class="share-btn" title="Copiar enlace" onclick="shareProp(getPropById('${p.id}'),'copy')">🔗</div>
         </div>
       </div>
       <div>
@@ -2037,7 +1923,33 @@ function toggleMenu() {
   menu.classList.toggle('open');
   btn.classList.toggle('open');
 }
-function submitForm() { alert('¡Gracias por tu consulta! Te contactaremos a la brevedad.'); }
+async function submitForm() {
+  const nombre = document.getElementById('ctNombre')?.value?.trim();
+  const mensaje = document.getElementById('ctMensaje')?.value?.trim();
+  if (!nombre || !mensaje) {
+    alert('Por favor completá al menos tu nombre y tu consulta.');
+    return;
+  }
+  const btn = document.getElementById('ctSubmitBtn');
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await window.Luvian.Mensajes.insert({
+      nombre,
+      email: document.getElementById('ctEmail')?.value?.trim() || null,
+      telefono: document.getElementById('ctTelefono')?.value?.trim() || null,
+      interes: document.getElementById('ctInteres')?.value || null,
+      mensaje,
+    });
+    alert('¡Gracias por tu consulta! Te contactaremos a la brevedad.');
+    ['ctNombre','ctTelefono','ctEmail','ctMensaje'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  } catch (e) {
+    console.error('[LUVIAN] Error enviando consulta:', e);
+    alert('Hubo un problema enviando tu consulta. Probá de nuevo o escribinos por WhatsApp.');
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+}
 
 // ── PARALLAX HERO ─────────────────────────────
 window.addEventListener('scroll', () => {
@@ -2114,9 +2026,26 @@ const DEFAULT_SOCIAL = {
   linkedin: '',
   whatsapp: ''
 };
+// Se completa una vez al inicio desde site_settings (Supabase) — ver loadSiteSettings().
+// Mientras carga, getConfig()/getSocial()/getBrand() devuelven los valores por defecto,
+// así el sitio nunca queda roto esperando la red.
+let settingsCache = { config: {}, social: {}, brand: {} };
+async function loadSiteSettings() {
+  await window.Luvian.init();
+  try {
+    const [config, social, brand] = await Promise.all([
+      window.Luvian.Settings.get('config', {}),
+      window.Luvian.Settings.get('social', {}),
+      window.Luvian.Settings.get('brand', {}),
+    ]);
+    settingsCache = { config, social, brand };
+  } catch (e) {
+    console.error('[LUVIAN] Error cargando configuración desde Supabase:', e);
+  }
+  applyConfigToDOM();
+}
 function getConfig() {
-  let admin = {};
-  try { admin = JSON.parse(localStorage.getItem('luvian_config')||'{}'); } catch(e){}
+  const admin = settingsCache.config || {};
   return {
     ...DEFAULT_CONFIG,
     address: admin.direccion || DEFAULT_CONFIG.address,
@@ -2127,12 +2056,10 @@ function getConfig() {
   };
 }
 function getSocial() {
-  try { return Object.assign({}, DEFAULT_SOCIAL, JSON.parse(localStorage.getItem('luvian_social')||'{}')); }
-  catch(e){ return DEFAULT_SOCIAL; }
+  return Object.assign({}, DEFAULT_SOCIAL, settingsCache.social || {});
 }
 function getBrand() {
-  try { return JSON.parse(localStorage.getItem('luvian_brand')||'{}'); }
-  catch(e){ return {}; }
+  return settingsCache.brand || {};
 }
 function getWaLink(msg) {
   const cfg = getConfig();
@@ -2185,372 +2112,102 @@ function renderSocialIcons() {
 // ══════════════════════════════════════════════
 // COMPARTIR PROPIEDAD
 // ══════════════════════════════════════════════
+function getPropById(id) {
+  return props.find(p => String(p.id) === String(id));
+}
+function propUrl(p) {
+  return window.location.href.split('#')[0] + '#prop-' + (p.slug || p.id);
+}
 function shareProp(p, via) {
-  const url = window.location.href.split('#')[0] + '#prop-' + p.id;
+  if (!p) return;
+  const url = propUrl(p);
   const text = `${p.title} — ${priceMain(p)} · Luvian Desarrollos`;
-  if(via === 'whatsapp') {
+  // Web Share API nativa cuando está disponible y no se pidió una red puntual
+  if (via === 'native') {
+    if (navigator.share) { navigator.share({ title: p.title, text, url }).catch(() => {}); return; }
+    via = 'whatsapp'; // fallback en navegadores sin Web Share API
+  }
+  if (via === 'whatsapp') {
     window.open(getWaLink(text + ' ' + url), '_blank');
-  } else if(via === 'facebook') {
+  } else if (via === 'facebook') {
     window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank');
-  } else if(via === 'copy') {
-    navigator.clipboard?.writeText(url).then(()=>alert('Enlace copiado al portapapeles'))
-      .catch(()=>alert(url));
+  } else if (via === 'copy') {
+    navigator.clipboard?.writeText(url).then(() => alert('Enlace copiado al portapapeles'))
+      .catch(() => alert(url));
   }
 }
 function shareOportunidad(text) {
   window.open(getWaLink(text + ' — quiero más información.'), '_blank');
 }
 
-// ══════════════════════════════════════════════
-// EVENTOS (editable desde /admin)
-// ══════════════════════════════════════════════
-const DEFAULT_EVENTOS = [
-  { fecha:'Ago 2026', titulo:'Festival Provincial del Ternero', desc:'Presencia de Luvian Desarrollos con stand informativo sobre loteos y financiación propia.', lugar:'Makallé, Chaco' },
-  { fecha:'Sep 2026', titulo:'Bienal Internacional de Escultura', desc:'Auspiciamos la Bienal acompañando el desarrollo cultural de la región.', lugar:'Resistencia, Chaco' }
-];
-function getEventos() {
-  try {
-    const stored = JSON.parse(localStorage.getItem('luvian_eventos')||'null');
-    return stored && stored.length ? stored : DEFAULT_EVENTOS;
-  } catch(e){ return DEFAULT_EVENTOS; }
+// Deep-link: abrir el modal si la URL trae #prop-<slug>
+function openPropFromHash() {
+  const h = window.location.hash;
+  if (!h.startsWith('#prop-')) return;
+  const key = h.slice(6);
+  const p = props.find(x => x.slug === key || String(x.id) === key);
+  if (p) openPropModal(p);
 }
-function saveEventos(list) { localStorage.setItem('luvian_eventos', JSON.stringify(list)); }
+window.addEventListener('hashchange', openPropFromHash);
+
+// ══════════════════════════════════════════════
+// EVENTOS (editables desde admin_luvian.html → tabla `eventos`)
+// ══════════════════════════════════════════════
+let eventosCache = [];
 function renderEventos() {
   const grid = document.getElementById('eventosGrid');
   if(!grid) return;
-  const eventos = getEventos();
-  grid.innerHTML = eventos.map(e => `
+  grid.innerHTML = eventosCache.map(e => `
     <div class="evento-card">
-      <div class="evento-date">${e.fecha}</div>
+      <div class="evento-date">${e.fecha || ''}</div>
       <div class="evento-body">
         <div class="evento-title">${e.titulo}</div>
-        <div class="evento-desc">${e.desc}</div>
-        <div class="evento-loc">📍 ${e.lugar}</div>
+        <div class="evento-desc">${e.descripcion || ''}</div>
+        <div class="evento-loc">📍 ${e.lugar || ''}</div>
       </div>
     </div>`).join('');
 }
 
-function renderExtraTestimonios() {
-  const grid = document.querySelector('#testimonios .testi-grid');
+// ══════════════════════════════════════════════
+// TESTIMONIOS (editables desde admin_luvian.html → tabla `testimonios`)
+// ══════════════════════════════════════════════
+let testimoniosCache = [];
+function renderTestimonios() {
+  const grid = document.getElementById('testimoniosGrid');
   if(!grid) return;
-  let testimonios = [];
-  try { testimonios = JSON.parse(localStorage.getItem('luvian_testimonios')||'[]'); } catch(e){}
-  testimonios.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'testi-card reveal visible';
-    card.innerHTML = `
+  if (!testimoniosCache.length) { grid.innerHTML = ''; return; }
+  grid.innerHTML = testimoniosCache.map(t => `
+    <div class="testi-card reveal visible">
       <div class="testi-stars">${'★'.repeat(t.estrellas||5)}${'☆'.repeat(5-(t.estrellas||5))}</div>
       <p class="testi-text">${t.texto}</p>
       <div class="testi-author">
         <div class="testi-avatar">${(t.nombre||'?').charAt(0)}</div>
         <div><div class="testi-name">${t.nombre}</div></div>
-      </div>`;
-    grid.appendChild(card);
-  });
+      </div>
+    </div>`).join('');
 }
 
 // ══════════════════════════════════════════════
-// PROPIEDADES EXTRA (cargadas desde /admin)
+// El panel de administración vive en admin_luvian.html.
+// Si alguien llega a #admin en el sitio público, lo mandamos ahí
+// en lugar de mantener un segundo panel duplicado con usuarios
+// hardcodeados (así era antes: ADMIN_USERS admin/luvian2026 y
+// editor/editor2026 quedaban expuestos en el código fuente).
 // ══════════════════════════════════════════════
-(function loadExtraProps(){
-  try {
-    const extra = JSON.parse(localStorage.getItem('luvian_site_extra_props')||'[]');
-    extra.forEach(p => props.push(p));
-  } catch(e){}
-})();
-
-// ══════════════════════════════════════════════
-// PANEL ADMINISTRADOR (/admin)
-// ══════════════════════════════════════════════
-const ADMIN_USERS = [
-  { user:'admin', pass:'luvian2026', role:'Administrador' },
-  { user:'editor', pass:'editor2026', role:'Editor' }
-];
-let adminSession = null;
-
 function checkAdminRoute() {
-  const panel = document.getElementById('adminPanel');
-  if(!panel) return;
-  if(window.location.hash === '#admin' || window.location.hash === '#/admin') {
-    panel.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    renderAdmin();
-  } else {
-    panel.classList.remove('open');
-    document.body.style.overflow = '';
+  if (window.location.hash === '#admin' || window.location.hash === '#/admin') {
+    window.location.href = '/admin_luvian.html';
   }
 }
 window.addEventListener('hashchange', checkAdminRoute);
 
-function renderAdmin() {
-  const panel = document.getElementById('adminPanel');
-  const stored = sessionStorage.getItem('luv_admin_session');
-  adminSession = stored ? JSON.parse(stored) : null;
-  if(!adminSession) {
-    panel.innerHTML = adminLoginTemplate();
-  } else {
-    panel.innerHTML = adminShellTemplate('dashboard');
-    bindAdminNav();
-  }
-}
-function adminLoginTemplate(error) {
-  return `
-    <div class="admin-login-wrap">
-      <div class="admin-login-box">
-        <h2>LUVIAN</h2>
-        <p class="sub">Panel Administrador</p>
-        <div class="admin-field"><label>Usuario</label><input id="adminUser" type="text" placeholder="admin"></div>
-        <div class="admin-field"><label>Contraseña</label><input id="adminPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()"></div>
-        <button class="admin-btn" onclick="adminLogin()">Ingresar</button>
-        ${error ? `<div class="admin-error">${error}</div>` : ''}
-        <p class="admin-note" style="text-align:center;margin-top:20px">Acceso restringido. Demo: admin / luvian2026</p>
-      </div>
-    </div>`;
-}
-function adminLogin() {
-  const user = document.getElementById('adminUser').value.trim();
-  const pass = document.getElementById('adminPass').value;
-  const found = ADMIN_USERS.find(u => u.user === user && u.pass === pass);
-  if(!found) {
-    document.getElementById('adminPanel').innerHTML = adminLoginTemplate('Usuario o contraseña incorrectos.');
-    return;
-  }
-  sessionStorage.setItem('luv_admin_session', JSON.stringify({user:found.user, role:found.role}));
-  renderAdmin();
-}
-function adminLogout() {
-  sessionStorage.removeItem('luv_admin_session');
-  window.location.hash = '';
-  renderAdmin();
-}
-function adminShellTemplate(tab) {
-  return `
-    <div class="admin-shell">
-      <div class="admin-sidebar">
-        <div class="admin-sidebar-logo">LUVIAN</div>
-        <div class="admin-nav-item" data-tab="dashboard">Dashboard</div>
-        <div class="admin-nav-item" data-tab="propiedades">Propiedades</div>
-        <div class="admin-nav-item" data-tab="eventos">Eventos</div>
-        <div class="admin-nav-item" data-tab="config">Configuración</div>
-        ${adminSession.role === 'Administrador' ? '<div class="admin-nav-item" data-tab="drive">Integración Drive</div>' : ''}
-      </div>
-      <div class="admin-main" id="adminMainContent" style="position:relative">
-        <div class="admin-logout" onclick="adminLogout()">Cerrar sesión (${adminSession.user}) ↩</div>
-      </div>
-    </div>`;
-}
-function bindAdminNav() {
-  document.querySelectorAll('.admin-nav-item').forEach(el => {
-    el.addEventListener('click', () => {
-      document.querySelectorAll('.admin-nav-item').forEach(x=>x.classList.remove('active'));
-      el.classList.add('active');
-      renderAdminTab(el.dataset.tab);
-    });
-  });
-  document.querySelector('.admin-nav-item[data-tab="dashboard"]').classList.add('active');
-  renderAdminTab('dashboard');
-}
-function renderAdminTab(tab) {
-  const el = document.getElementById('adminMainContent');
-  const logoutBtn = `<div class="admin-logout" onclick="adminLogout()">Cerrar sesión (${adminSession.user}) ↩</div>`;
-  if(tab === 'dashboard') {
-    el.innerHTML = logoutBtn + `
-      <h1>Dashboard</h1>
-      <p class="admin-sub">Resumen general del sitio</p>
-      <div class="admin-cards">
-        <div class="admin-card"><div class="num">${props.length}</div><div class="lbl">Propiedades publicadas</div></div>
-        <div class="admin-card"><div class="num">${props.filter(p=>p.oferta).length}</div><div class="lbl">Destacadas / oferta</div></div>
-        <div class="admin-card"><div class="num">${getEventos().length}</div><div class="lbl">Eventos activos</div></div>
-        <div class="admin-card"><div class="num">0</div><div class="lbl">Consultas recibidas</div></div>
-      </div>
-      <div class="admin-section-box">
-        <h3>Estado de sincronización Drive</h3>
-        <div class="admin-drive-status"><div class="drive-dot"></div><span>Sin conectar — configurar credenciales para activar</span></div>
-        <p class="admin-note">Ver la sección "Integración Drive" para más información.</p>
-      </div>`;
-  } else if(tab === 'propiedades') {
-    renderAdminPropiedades(el, logoutBtn);
-  } else if(tab === 'eventos') {
-    renderAdminEventos(el, logoutBtn);
-  } else if(tab === 'config') {
-    renderAdminConfig(el, logoutBtn);
-  } else if(tab === 'drive') {
-    el.innerHTML = logoutBtn + adminDriveTemplate();
-  }
-}
-function renderAdminPropiedades(el, logoutBtn) {
-  el.innerHTML = logoutBtn + `
-    <h1>Propiedades</h1>
-    <p class="admin-sub">Crear, editar y destacar propiedades del sitio</p>
-    <div class="admin-section-box">
-      <h3>Nueva propiedad</h3>
-      <div class="admin-form-grid">
-        <div class="admin-field"><label>Título</label><input id="npTitulo"></div>
-        <div class="admin-field"><label>Tipo</label><select id="npTipo"><option value="lote">Lote</option><option value="vivienda">Vivienda</option><option value="nave">Nave Industrial</option></select></div>
-        <div class="admin-field"><label>Ubicación</label><input id="npZona"></div>
-        <div class="admin-field"><label>Superficie</label><input id="npSup" placeholder="Ej: 450 m² o 15 x 30 m"></div>
-        <div class="admin-field"><label>Precio (USD)</label><input id="npPrecio" type="number"></div>
-        <div class="admin-field"><label>Precio oportunidad (USD, opcional)</label><input id="npPrecioOportunidad" type="number"></div>
-        <div class="admin-field"><label>Financiación</label><input id="npFinanciacion" placeholder="Ej: 60% de entrega"></div>
-        <div class="admin-field"><label>Imagen (URL)</label><input id="npImg" placeholder="https://..."></div>
-      </div>
-      <div class="admin-field" style="margin-top:14px"><label>Descripción</label><textarea id="npDesc" rows="3"></textarea></div>
-      <button class="admin-btn" style="width:auto;padding:11px 26px" onclick="adminAddProp()">Crear propiedad</button>
-    </div>
-    <div class="admin-section-box">
-      <h3>Listado</h3>
-      <table class="admin-table">
-        <thead><tr><th>Título</th><th>Tipo</th><th>Precio</th><th>Oferta</th><th></th></tr></thead>
-        <tbody>${props.map((p,i)=>`<tr><td>${p.title}</td><td>${p.tipo}</td><td>${p.priceUSD?('USD '+p.priceUSD.toLocaleString('en-US')):'—'}</td><td>${p.oferta?'Sí':'No'}</td><td><button class="del-btn" onclick="adminDeleteProp(${p.id})">Eliminar</button></td></tr>`).join('')}</tbody>
-      </table>
-    </div>`;
-}
-function adminAddProp() {
-  const titulo = document.getElementById('npTitulo').value.trim();
-  if(!titulo) { alert('Ingresá un título'); return; }
-  const nextId = Math.max(0,...props.map(p=>p.id)) + 1;
-  const p = {
-    id: nextId, tipo: document.getElementById('npTipo').value, badge: 'badge-' + document.getElementById('npTipo').value,
-    label: document.getElementById('npTipo').value === 'lote' ? 'LOTE' : document.getElementById('npTipo').value === 'vivienda' ? 'VIVIENDA' : 'NAVE INDUSTRIAL',
-    title: titulo, oferta: !!document.getElementById('npPrecioOportunidad').value,
-    priceUSD: +document.getElementById('npPrecio').value || 0,
-    zona: document.getElementById('npZona').value, sup: document.getElementById('npSup').value,
-    desc: document.getElementById('npDesc').value,
-    features: document.getElementById('npFinanciacion').value ? ['💳 ' + document.getElementById('npFinanciacion').value] : [],
-    imgs: [document.getElementById('npImg').value || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80','https://images.unsplash.com/photo-1565402170291-8491f1b7f45a?w=400&q=80'],
-    lat:-27.45, lng:-58.98, reviews:[]
-  };
-  props.push(p);
-  const extra = JSON.parse(localStorage.getItem('luvian_site_extra_props')||'[]');
-  extra.push(p);
-  localStorage.setItem('luvian_site_extra_props', JSON.stringify(extra));
-  renderProps(currentFilter);
-  renderAdminTab('propiedades');
-}
-function adminDeleteProp(id) {
-  const idx = props.findIndex(p=>p.id===id);
-  if(idx>-1) props.splice(idx,1);
-  let extra = JSON.parse(localStorage.getItem('luvian_site_extra_props')||'[]');
-  extra = extra.filter(p=>p.id!==id);
-  localStorage.setItem('luvian_site_extra_props', JSON.stringify(extra));
-  renderProps(currentFilter);
-  renderAdminTab('propiedades');
-}
-function renderAdminEventos(el, logoutBtn) {
-  const eventos = getEventos();
-  el.innerHTML = logoutBtn + `
-    <h1>Eventos</h1>
-    <p class="admin-sub">Gestioná la sección "Próximos Eventos" del sitio</p>
-    <div class="admin-section-box">
-      <h3>Nuevo evento</h3>
-      <div class="admin-form-grid">
-        <div class="admin-field"><label>Fecha</label><input id="evFecha" placeholder="Ago 2026"></div>
-        <div class="admin-field"><label>Lugar</label><input id="evLugar" placeholder="Resistencia, Chaco"></div>
-      </div>
-      <div class="admin-field" style="margin-top:14px"><label>Título</label><input id="evTitulo"></div>
-      <div class="admin-field" style="margin-top:14px"><label>Descripción</label><textarea id="evDesc" rows="3"></textarea></div>
-      <button class="admin-btn" style="width:auto;padding:11px 26px" onclick="adminAddEvento()">Agregar evento</button>
-    </div>
-    <div class="admin-section-box">
-      <h3>Listado</h3>
-      <table class="admin-table">
-        <thead><tr><th>Fecha</th><th>Título</th><th>Lugar</th><th></th></tr></thead>
-        <tbody>${eventos.map((e,i)=>`<tr><td>${e.fecha}</td><td>${e.titulo}</td><td>${e.lugar}</td><td><button class="del-btn" onclick="adminDeleteEvento(${i})">Eliminar</button></td></tr>`).join('')}</tbody>
-      </table>
-    </div>`;
-}
-function adminAddEvento() {
-  const titulo = document.getElementById('evTitulo').value.trim();
-  if(!titulo) { alert('Ingresá un título'); return; }
-  const eventos = getEventos();
-  eventos.push({ fecha: document.getElementById('evFecha').value || 'Próximamente', titulo, desc: document.getElementById('evDesc').value, lugar: document.getElementById('evLugar').value });
-  saveEventos(eventos);
-  renderEventos();
-  renderAdminTab('eventos');
-}
-function adminDeleteEvento(idx) {
-  const eventos = getEventos();
-  eventos.splice(idx,1);
-  saveEventos(eventos);
-  renderEventos();
-  renderAdminTab('eventos');
-}
-function renderAdminConfig(el, logoutBtn) {
-  const cfg = getConfig();
-  el.innerHTML = logoutBtn + `
-    <h1>Configuración</h1>
-    <p class="admin-sub">Datos de contacto, redes sociales y WhatsApp — se aplican en todo el sitio sin tocar código</p>
-    <div class="admin-section-box">
-      <h3>Contacto</h3>
-      <div class="admin-form-grid">
-        <div class="admin-field"><label>Dirección</label><input id="cfgIAddress" value="${cfg.address.replace(/"/g,'&quot;')}"></div>
-        <div class="admin-field"><label>Email</label><input id="cfgIEmail" value="${cfg.email}"></div>
-        <div class="admin-field"><label>Horario</label><input id="cfgIHours" value="${cfg.hours}"></div>
-        <div class="admin-field"><label>Teléfono a mostrar</label><input id="cfgIPhoneDisplay" value="${cfg.phoneDisplay}"></div>
-      </div>
-    </div>
-    <div class="admin-section-box">
-      <h3>WhatsApp flotante</h3>
-      <div class="admin-form-grid">
-        <div class="admin-field"><label>Número (con código país, sin +)</label><input id="cfgIWaNumber" value="${cfg.whatsappNumber}"></div>
-        <div class="admin-field"><label>Mensaje predeterminado</label><input id="cfgIWaMsg" value="${cfg.whatsappMsg.replace(/"/g,'&quot;')}"></div>
-      </div>
-    </div>
-    <div class="admin-section-box">
-      <h3>Redes sociales</h3>
-      <div class="admin-form-grid">
-        <div class="admin-field"><label>Instagram</label><input id="cfgIInstagram" value="${cfg.instagram}"></div>
-        <div class="admin-field"><label>Facebook</label><input id="cfgIFacebook" value="${cfg.facebook}"></div>
-        <div class="admin-field"><label>YouTube</label><input id="cfgIYoutube" value="${cfg.youtube}"></div>
-      </div>
-    </div>
-    <button class="admin-btn" style="width:auto;padding:12px 30px" onclick="adminSaveConfig()">Guardar configuración</button>`;
-}
-function adminSaveConfig() {
-  const cfg = {
-    address: document.getElementById('cfgIAddress').value,
-    email: document.getElementById('cfgIEmail').value,
-    hours: document.getElementById('cfgIHours').value,
-    phoneDisplay: document.getElementById('cfgIPhoneDisplay').value,
-    whatsappNumber: document.getElementById('cfgIWaNumber').value,
-    whatsappMsg: document.getElementById('cfgIWaMsg').value,
-    instagram: document.getElementById('cfgIInstagram').value,
-    facebook: document.getElementById('cfgIFacebook').value,
-    youtube: document.getElementById('cfgIYoutube').value
-  };
-  saveConfig(cfg);
-  applyConfigToDOM();
-  alert('Configuración guardada');
-}
-function adminDriveTemplate() {
-  return `
-    <h1>Integración Drive</h1>
-    <p class="admin-sub">Sincronización automática de propiedades desde Google Drive</p>
-    <div class="admin-section-box">
-      <div class="admin-drive-status"><div class="drive-dot" id="driveDot"></div><span id="driveStatusText">Drive no conectado</span></div>
-      <div class="admin-form-grid">
-        <div class="admin-card"><div class="num">—</div><div class="lbl">Última sincronización</div></div>
-        <div class="admin-card"><div class="num">0</div><div class="lbl">Carpetas detectadas</div></div>
-        <div class="admin-card"><div class="num">0</div><div class="lbl">Propiedades importadas</div></div>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
-        <button class="admin-btn" style="width:auto;padding:11px 22px" onclick="alert('Requiere credenciales de Google Drive API / OAuth. Ver README.md del proyecto.')">Verificar conexión</button>
-        <button class="admin-btn" style="width:auto;padding:11px 22px" onclick="alert('Requiere credenciales de Google Drive API / OAuth. Ver README.md del proyecto.')">Sincronizar ahora</button>
-        <button class="admin-btn" style="width:auto;padding:11px 22px" onclick="alert('Requiere credenciales de Google Drive API / OAuth. Ver README.md del proyecto.')">Actualizar propiedades</button>
-      </div>
-      <p class="admin-note">Carpeta configurada: drive.google.com/drive/folders/1fLRjd22boSbARBfhCSg5uyDnj1CBmI6m<br>
-      Esta integración requiere un backend con credenciales de Google Drive API (OAuth2). La estructura de esta pantalla ya está lista para conectarse; ver README.md para los pasos de activación.</p>
-    </div>`;
-}
 
 // ── INIT ──────────────────────────────────────
-renderProps('todos');
-renderLanzamientos();
 updateOfertaPrices();
 startCountdown();
-applyConfigToDOM();
-renderEventos();
-renderExtraTestimonios();
+renderProps('todos'); // muestra "Cargando propiedades…" hasta que responda Supabase
+loadSiteSettings();
+loadPublicData();
 checkAdminRoute();
 setTimeout(()=>{
   document.querySelectorAll('.reveal').forEach(el => {
