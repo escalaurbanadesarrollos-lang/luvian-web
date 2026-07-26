@@ -421,16 +421,48 @@ tr:hover td { background:rgba(201,168,76,0.03); }
       <div class="login-brand">LUVIAN</div>
       <div class="login-sub">Desarrollos Inmobiliarios</div>
     </div>
-    <div class="l-field">
-      <label>Email</label>
-      <input type="email" id="loginUser" placeholder="tu@email.com" autocomplete="username">
+
+    <!-- Formulario de email + contraseña -->
+    <div id="loginFormWrap">
+      <div class="l-field">
+        <label>Email</label>
+        <input type="email" id="loginUser" placeholder="tu@email.com" autocomplete="username">
+      </div>
+      <div class="l-field">
+        <label>Contraseña</label>
+        <input type="password" id="loginPass" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div style="text-align:right;margin:-8px 0 14px">
+        <a href="#" onclick="event.preventDefault();showForgotPassword()" style="font-size:11.5px;color:var(--oro);opacity:.8;text-decoration:none">¿Olvidaste tu contraseña?</a>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="doLogin()">Ingresar al Panel →</button>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:18px 0;color:rgba(255,255,255,0.3);font-size:11px">
+        <div style="flex:1;height:1px;background:rgba(255,255,255,0.1)"></div>O<div style="flex:1;height:1px;background:rgba(255,255,255,0.1)"></div>
+      </div>
+      <button class="btn-login" id="googleBtn" onclick="doGoogleLogin()" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px">
+        <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3c-7.6 0-14.2 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 45c5.5 0 10.4-1.9 14.2-5.1l-6.6-5.4c-2 1.5-4.6 2.5-7.6 2.5-5.2 0-9.6-3.3-11.3-8l-6.6 5.1C9.7 40.5 16.3 45 24 45z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4 5.5l6.6 5.4C41.5 35.9 45 30.4 45 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
+        Continuar con Google
+      </button>
     </div>
-    <div class="l-field">
-      <label>Contraseña</label>
-      <input type="password" id="loginPass" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+
+    <!-- Panel de "olvidé mi contraseña" (mismo formulario, se muestra en vez del de arriba) -->
+    <div id="forgotPasswordWrap" style="display:none">
+      <p style="font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:16px;line-height:1.6">
+        Ingresá tu email y te mandamos un enlace para elegir una contraseña nueva.
+      </p>
+      <div class="l-field">
+        <label>Email</label>
+        <input type="email" id="forgotEmail" placeholder="tu@email.com">
+      </div>
+      <button class="btn-login" id="forgotBtn" onclick="doSendPasswordReset()">Enviar enlace de recuperación →</button>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" onclick="event.preventDefault();hideForgotPassword()" style="font-size:11.5px;color:rgba(255,255,255,0.5);text-decoration:none">← Volver al login</a>
+      </div>
     </div>
-    <button class="btn-login" id="loginBtn" onclick="doLogin()">Ingresar al Panel →</button>
+
     <div class="login-error" id="loginError">Usuario o contraseña incorrectos</div>
+    <div class="login-error" id="loginInfo" style="display:none;color:#4caf50;border-color:rgba(76,175,80,0.3);background:rgba(76,175,80,0.08)"></div>
     <p class="admin-note" id="loginConfigNote" style="display:none;text-align:center;margin-top:14px;color:#c0392b">
       Supabase todavía no está configurado en este deploy (ver README.md).
     </p>
@@ -558,6 +590,56 @@ async function doLogin() {
     btn.disabled = false; btn.textContent = 'Ingresar al Panel →';
   }
 }
+
+// El redirect SIEMPRE se arma con window.location.origin: nunca queda
+// hardcodeado a localhost ni a ningún dominio fijo. En producción
+// (https://luviandesarrollos.com) apunta solo, en cualquier otro
+// deploy/preview apunta a ese mismo dominio automáticamente.
+async function doGoogleLogin() {
+  const btn = document.getElementById('googleBtn');
+  btn.disabled = true;
+  try {
+    await window.Luvian.Auth.signInWithGoogle(window.location.origin + '/admin_luvian.html');
+    // A partir de acá el navegador redirige a Google; no hay más que hacer.
+  } catch (e) {
+    document.getElementById('loginError').textContent = e.message || 'No se pudo iniciar sesión con Google.';
+    document.getElementById('loginError').style.display = 'block';
+    btn.disabled = false;
+  }
+}
+
+function showForgotPassword() {
+  document.getElementById('loginFormWrap').style.display = 'none';
+  document.getElementById('forgotPasswordWrap').style.display = 'block';
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('loginInfo').style.display = 'none';
+  document.getElementById('forgotEmail').value = document.getElementById('loginUser').value;
+}
+function hideForgotPassword() {
+  document.getElementById('loginFormWrap').style.display = 'block';
+  document.getElementById('forgotPasswordWrap').style.display = 'none';
+  document.getElementById('loginInfo').style.display = 'none';
+}
+async function doSendPasswordReset() {
+  const email = document.getElementById('forgotEmail').value.trim();
+  const btn = document.getElementById('forgotBtn');
+  const info = document.getElementById('loginInfo');
+  const err = document.getElementById('loginError');
+  err.style.display = 'none';
+  if (!email) { err.textContent = 'Ingresá tu email'; err.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await window.Luvian.Auth.sendPasswordReset(email, window.location.origin + '/reset-password.html');
+    info.textContent = 'Listo — revisá tu email para elegir una contraseña nueva.';
+    info.style.display = 'block';
+  } catch (e) {
+    err.textContent = e.message || 'No se pudo enviar el email de recuperación.';
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Enviar enlace de recuperación →';
+  }
+}
+
 async function logout() {
   await window.Luvian.Auth.signOut();
   adminSession = null;
@@ -567,9 +649,28 @@ async function logout() {
   document.getElementById('loginPass').value = '';
 }
 
-// Si ya había una sesión de Supabase activa (ej. refresh de página), entrar directo.
+// Si ya había una sesión de Supabase activa (ej. refresh de página, o
+// recién llegados de un redirect de Google), entrar directo. Para logins
+// de Google puntualmente, exige role = 'administrador' (no alcanza con
+// estar en admin_users como editor).
 async function tryRestoreSession() {
   await window.Luvian.init();
+  try {
+    const googleSession = await window.Luvian.Auth.checkGoogleRedirectAuthorization();
+    if (googleSession) {
+      adminSession = googleSession;
+      history.replaceState(null, '', window.location.pathname); // limpia el #access_token de la URL
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      await initApp();
+      return;
+    }
+  } catch (e) {
+    document.getElementById('loginError').textContent = e.message;
+    document.getElementById('loginError').style.display = 'block';
+    history.replaceState(null, '', window.location.pathname);
+    return;
+  }
   const session = await window.Luvian.Auth.getSession();
   if (session) {
     adminSession = session;

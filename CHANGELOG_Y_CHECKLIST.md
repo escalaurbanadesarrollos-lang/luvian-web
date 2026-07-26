@@ -67,6 +67,24 @@
   del panel embebido borrado (`#adminPanel`, `.admin-login-box`, `.admin-shell`,
   `.admin-sidebar`, `.admin-table`, etc. y su media query correspondiente).
 
+## Autenticación completa (última vuelta)
+- **Login con Google**: botón "Continuar con Google" en `admin_luvian.html`
+  vía `signInWithOAuth`. El redirect se arma siempre con
+  `window.location.origin` — nunca hardcodeado ni apuntando a localhost.
+  Después del login, se valida que el email exista en `admin_users` con
+  `role = 'administrador'` exacto; si no, se cierra la sesión y se muestra
+  "Usuario autenticado, pero sin permisos de administrador."
+- **Recuperación de contraseña**: link "¿Olvidaste tu contraseña?" en el
+  login → `resetPasswordForEmail` con redirect a `/reset-password.html` →
+  nueva página `reset-password.html` (mismo estilo visual LUVIAN) con
+  campos de nueva contraseña + confirmación, que llama a
+  `updateUser({password})`.
+- `js/supabase-client.js` ahora expone `Auth.signInWithGoogle()`,
+  `Auth.sendPasswordReset()`, `Auth.updatePassword()` y
+  `Auth.checkGoogleRedirectAuthorization()`.
+- La tabla `admin_users` sigue sin guardar contraseñas — solo vincula un
+  `uid` de Supabase Auth con un `role`, tal cual estaba.
+
 ---
 
 # Checklist de pruebas

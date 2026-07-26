@@ -43,7 +43,7 @@
         return null;
       }
       state.client = global.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-        auth: { persistSession: true, autoRefreshToken: true },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
       });
       return state.client;
     })();
@@ -91,7 +91,7 @@
       const client = await getClient();
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      // Verificar que el usuario esté habilitado en admin_users
+      // Verificar que el usuario esté habilitado en admin_users (cualquier rol)
       const { data: profile, error: profErr } = await client
         .from('admin_users').select('*').eq('id', data.user.id).single();
       if (profErr || !profile) {
@@ -99,6 +99,48 @@
         throw new Error('Este usuario no tiene acceso al panel de LUVIAN.');
       }
       return { user: data.user, profile };
+    },
+    // Login con Google. redirectTo SIEMPRE se arma con window.location.origin,
+    // nunca hardcodeado ni apuntando a localhost.
+    async signInWithGoogle(redirectTo) {
+      const client = await getClient();
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: redirectTo || (window.location.origin + '/admin_luvian.html') },
+      });
+      if (error) throw error;
+      // El navegador redirige a Google; el resto del flujo continúa en
+      // checkGoogleRedirectAuthorization() cuando Supabase nos trae de vuelta.
+    },
+    // Se llama al cargar admin_luvian.html: si Supabase Auth ya nos devolvió
+    // una sesión (por ejemplo, recién llegados de Google), valida que el
+    // usuario tenga puntualmente role = 'administrador' en admin_users.
+    // Si no, cierra la sesión y devuelve un motivo específico para mostrar.
+    async checkGoogleRedirectAuthorization() {
+      const client = await getClient();
+      const { data } = await client.auth.getSession();
+      if (!data.session) return null;
+      const provider = data.session.user?.app_metadata?.provider;
+      if (provider !== 'google') return null; // no es un login de Google, no aplica esta regla
+      const { data: profile } = await client
+        .from('admin_users').select('*').eq('id', data.session.user.id).single();
+      if (!profile || profile.role !== 'administrador') {
+        await client.auth.signOut();
+        throw new Error('Usuario autenticado, pero sin permisos de administrador.');
+      }
+      return { user: data.session.user, profile };
+    },
+    async sendPasswordReset(email, redirectTo) {
+      const client = await getClient();
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectTo || (window.location.origin + '/reset-password.html'),
+      });
+      if (error) throw error;
+    },
+    async updatePassword(newPassword) {
+      const client = await getClient();
+      const { error } = await client.auth.updateUser({ password: newPassword });
+      if (error) throw error;
     },
     async signOut() {
       const client = await getClient();
